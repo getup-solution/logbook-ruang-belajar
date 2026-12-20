@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Learning Space - Pascasarjana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <?!= include('css'); ?>
+</head>
+<body>
+  <!-- Tombol Layar Penuh (Kanan Atas) -->
+  <button id="fullscreen-btn" type="button" class="fullscreen-btn" aria-label="Aktifkan Layar Penuh" title="Layar Penuh" aria-pressed="false">
+    <svg class="icon-expand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="15 3 21 3 21 9"/>
+      <polyline points="9 21 3 21 3 15"/>
+      <line x1="21" y1="3" x2="14" y2="10"/>
+      <line x1="3" y1="21" x2="10" y2="14"/>
+    </svg>
+    <svg class="icon-compress" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="4 14 10 14 10 20"/>
+      <polyline points="20 10 14 10 14 4"/>
+      <line x1="14" y1="10" x2="21" y2="3"/>
+      <line x1="3" y1="21" x2="10" y2="14"/>
+    </svg>
+  </button>
+
+  <!-- Konten Kiosk Utama -->
+  <main class="main-container">
+    <!-- Running Slider Banner & Informasi (dari Sheet Info_Slider) -->
+    <section id="hero-slider" class="hero-slider" aria-label="Banner Informasi dan Gambar Student Learning Space">
+      <div class="slider-viewport">
+        <div id="slider-track" class="slider-track">
+          <div class="slider-item">
+            <div class="slider-content">
+              <span class="slider-badge">Program Pascasarjana &bull; Student Learning Space</span>
+              <h1 class="slider-title">Selamat datang di <span class="slider-accent">SLS</span>Logbook!</h1>
+              <p class="slider-subtitle">Tempelkan kartu KTM pada scanner atau ketik NIM Anda untuk mencatat kehadiran masuk maupun keluar ruang Student Learning Space.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slider-controls">
+          <div id="slider-dots" class="slider-dots" role="tablist" aria-label="Pilih slide"></div>
+          <div class="slider-arrows">
+            <button id="slider-prev-btn" type="button" class="slider-nav-btn" aria-label="Slide sebelumnya">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+            </button>
+            <button id="slider-next-btn" type="button" class="slider-nav-btn" aria-label="Slide berikutnya">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Running Text Ticker Informasi -->
+      <div class="slider-ticker" aria-label="Informasi Berjalan">
+        <span class="ticker-tag">INFO</span>
+        <div class="ticker-track-wrap">
+          <div id="ticker-track" class="ticker-track">
+            <span>Selamat datang di Student Learning Space Pascasarjana &bull; Gunakan kartu KTM atau ketik NIM Anda untuk Check-In / Check-Out.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner Umpan Balik -->
+    <div id="feedback-banner" class="feedback-banner" role="status" aria-live="polite">
+      <div class="feedback-left">
+        <div id="feedback-icon" class="feedback-icon-wrap" aria-hidden="true"></div>
+        <div>
+          <div id="feedback-title" class="feedback-title"></div>
+          <div id="feedback-detail" class="feedback-detail"></div>
+        </div>
+      </div>
+      <div id="feedback-meta" class="feedback-meta tabular-nums"></div>
+    </div>
+
+    <!-- Kartu Scan Utama (Kiosk Mode) -->
+    <section class="kiosk-card" aria-label="Area Scan KTM dan Input NIM">
+      <div class="section-step">
+        <div class="step-label">
+          <span class="step-num">1</span>
+          <span>Pilih Keperluan Kunjungan (saat Check-In)</span>
+        </div>
+        <div class="keperluan-grid" role="group" aria-label="Kategori Keperluan">
+          <button type="button" class="keperluan-btn is-active" data-value="Belajar Mandiri">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+            </svg>
+            <span>Belajar Mandiri</span>
+          </button>
+          <button type="button" class="keperluan-btn" data-value="Diskusi Kelompok">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <span>Diskusi Kelompok</span>
+          </button>
+          <button type="button" class="keperluan-btn" data-value="Riset &amp; Tesis">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            <span>Riset &amp; Tesis</span>
+          </button>
+          <button type="button" class="keperluan-btn" data-value="Rapat">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            </svg>
+            <span>Rapat</span>
+          </button>
+          <button type="button" class="keperluan-btn" data-value="Lainnya">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="1"/>
+              <circle cx="19" cy="12" r="1"/>
+              <circle cx="5" cy="12" r="1"/>
+            </svg>
+            <span>Lainnya</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-step">
+        <div class="step-label">
+          <span class="step-num">2</span>
+          <span>Scan Barcode KTM atau Masukkan NIM</span>
+        </div>
+        <form id="scan-form" class="scan-form" autocomplete="off">
+          <div class="scan-input-wrap">
+            <span class="scan-input-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 5v14"/>
+                <path d="M8 5v14"/>
+                <path d="M12 5v14"/>
+                <path d="M17 5v14"/>
+                <path d="M21 5v14"/>
+              </svg>
+            </span>
+            <input
+              id="nim-input"
+              type="text"
+              inputmode="numeric"
+              class="scan-input tabular-nums"
+              placeholder="Scan barcode KTM atau ketik NIM lalu tekan Enter..."
+              autofocus
+              required
+            >
+          </div>
+          <button id="scan-submit-btn" type="submit" class="btn btn-primary btn-scan-submit">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Catat Kehadiran</span>
+          </button>
+        </form>
+        <div class="scan-hint">
+          <span>Mendukung scanner barcode USB (otomatis kirim saat Enter) maupun input sentuh manual.</span>
+          <span>Scan ke-2 di hari yang sama akan mencatat Check-Out otomatis.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Baris Kartu Waktu & Statistik Sejajar -->
+    <section class="stats-grid" aria-label="Ringkasan Waktu dan Kehadiran Ruang">
+      <div class="stat-card">
+        <div class="stat-label-row">
+          <span class="stat-label">Waktu Sekarang</span>
+          <span class="status-badge status-badge-neutral">Real-time</span>
+        </div>
+        <div class="stat-value-row">
+          <span id="live-time" class="stat-value tabular-nums">--:--:-- WIB</span>
+        </div>
+        <div id="live-date" class="stat-foot">Memuat tanggal...</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label-row">
+          <span class="stat-label">Pengunjung Saat Ini</span>
+          <span id="capacity-badge" class="status-badge status-badge-success">Tersedia</span>
+        </div>
+        <div class="stat-value-row">
+          <span id="active-count-text" class="stat-value tabular-nums">0 / 40</span>
+          <span class="stat-unit">Orang</span>
+        </div>
+        <div class="capacity-track" aria-hidden="true">
+          <div id="capacity-fill" class="capacity-fill"></div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label-row">
+          <span class="stat-label">Kunjungan Hari Ini</span>
+          <span class="status-badge status-badge-info">Live</span>
+        </div>
+        <div class="stat-value-row">
+          <span id="total-today-text" class="stat-value tabular-nums">0</span>
+          <span class="stat-unit">Sesi</span>
+        </div>
+        <div class="stat-foot">Terhitung sejak 00:00 WIB</div>
+      </div>
+    </section>
+
+    <!-- Tabel Ringkas Kunjungan Hari Ini -->
+    <section class="table-card" aria-label="Daftar Kunjungan Hari Ini">
+      <div class="table-header">
+        <div>
+          <h2 class="table-title">Aktivitas Kunjungan Hari Ini</h2>
+          <p class="table-subtitle">Menampilkan hingga 15 transaksi terbaru di Student Learning Space</p>
+        </div>
+        <button id="refresh-stats-btn" type="button" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+          <span>Muat Ulang</span>
+        </button>
+      </div>
+      <div class="table-scroll">
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th class="col-num">No.</th>
+              <th>Mahasiswa</th>
+              <th>Program Studi</th>
+              <th>Keperluan</th>
+              <th class="col-num">Jam Masuk</th>
+              <th class="col-num">Jam Keluar</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="log-table-body">
+            <tr>
+              <td colspan="7" class="empty-state">Memuat data kunjungan hari ini...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Pendaftaran Mahasiswa Baru -->
+  <div id="register-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title-text" class="modal-title">Pendaftaran Mahasiswa Baru</h2>
+          <p class="modal-subtitle">NIM belum terdaftar. Lengkapi profil singkat sekali saja untuk langsung masuk ruangan.</p>
+        </div>
+        <button id="modal-close-btn" type="button" class="modal-close-btn" aria-label="Tutup modal pendaftaran">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="register-form" autocomplete="off">
+        <div class="modal-body">
+          <div id="modal-error-box" class="modal-error" role="alert"></div>
+
+          <div class="form-field">
+            <label for="reg-nim" class="form-label">NIM (Otomatis dari Scan)</label>
+            <input id="reg-nim" type="text" class="form-control tabular-nums" readonly required>
+          </div>
+
+          <div class="form-field">
+            <label for="reg-nama" class="form-label">Nama Lengkap</label>
+            <input id="reg-nama" type="text" class="form-control" placeholder="Contoh: Ahmad Fauzi Pratama" required>
+          </div>
+
+          <div class="form-field">
+            <span class="form-label">Jenjang Pendidikan</span>
+            <div class="jenjang-group">
+              <div class="jenjang-option">
+                <input type="radio" id="jenjang-s2" name="reg-jenjang" value="S2" checked>
+                <label for="jenjang-s2" class="jenjang-label">S2 (Magister)</label>
+              </div>
+              <div class="jenjang-option">
+                <input type="radio" id="jenjang-s3" name="reg-jenjang" value="S3">
+                <label for="jenjang-s3" class="jenjang-label">S3 (Doktor)</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="reg-prodi" class="form-label">Program Studi</label>
+            <input id="reg-prodi" type="text" class="form-control" placeholder="Contoh: Magister Farmasi" required>
+          </div>
+
+          <div class="form-field">
+            <label for="reg-wa" class="form-label">Nomor WhatsApp</label>
+            <input id="reg-wa" type="tel" inputmode="tel" class="form-control tabular-nums" placeholder="Contoh: 081234567890" required>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="modal-cancel-btn" type="button" class="btn btn-secondary">Batal</button>
+          <button id="reg-submit-btn" type="submit" class="btn btn-primary">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Daftar &amp; Masuk Ruangan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mandatory GetUp Footer -->
+  <footer class="app-footer">
+    <a href="https://getup.web.id" target="_blank" rel="noopener noreferrer">getup.web.id</a>
+    &copy; <span id="footer-year"></span> Student Learning Space Pascasarjana. All rights reserved.
+  </footer>
+
+  <?!= include('js'); ?>
+</body>
+</html>
